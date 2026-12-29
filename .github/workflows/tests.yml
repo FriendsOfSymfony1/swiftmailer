@@ -38,6 +38,14 @@ jobs:
           cp tests/acceptance.conf.php.default tests/acceptance.conf.php
           cp tests/smoke.conf.php.default tests/smoke.conf.php
 
+      - name: Allow legacy email-validator on PHP 7.4 for testing
+        if: matrix.php == '7.4'
+        run: >-
+          composer config --json policy.advisories.ignore-id
+          '{"PKSA-q5t3-8g8c-p7t9":{"on-audit":false,"reason":"Legacy PHP 7.4 CI only"},
+          "PKSA-vkg8-98zx-4wms":{"on-audit":false,"reason":"Legacy PHP 7.4 CI only"},
+          "PKSA-drj8-zmg7-q2hs":{"on-audit":false,"reason":"Legacy PHP 7.4 CI only"}}'
+
       - name: Install dependencies
         uses: nick-fields/retry@v4
         with:
